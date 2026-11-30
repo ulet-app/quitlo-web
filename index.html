@@ -75,6 +75,61 @@ body.open .menu{transform:translate(-50%,0)}
 .menu a:first-of-type{border-radius:14px 14px 0 0}.menu a:last-of-type{border-radius:0 0 14px 14px}
 .menu a svg{width:16px;height:16px;color:#636366}
 .menu p{margin:14px 4px 0;color:#8E8E93;font-size:12.5px;text-align:center}
+/* second download button */
+.cta{display:flex;flex-direction:column;align-items:center;margin-top:30px}
+.cta .store{margin-top:0}
+/* info sheet (Support, Privacy, Terms...) */
+.info{position:fixed;z-index:31;left:50%;bottom:0;width:100%;max-width:440px;height:calc(100svh - 44px);transform:translate(-50%,105%);transition:transform .38s cubic-bezier(.2,.85,.2,1);background:var(--bg);border-radius:26px 26px 0 0;display:flex;flex-direction:column;box-shadow:0 -10px 40px rgba(0,0,0,.5)}
+body.inf .info{transform:translate(-50%,0)}
+body.inf .scrim{opacity:1;pointer-events:auto}
+body.inf,body.open{overflow:hidden}
+.ih{flex:none;position:relative;padding:8px 16px 12px;text-align:center;touch-action:none;border-bottom:1px solid var(--line)}
+.ih .grab{margin:0 auto 12px}
+.ih b{display:block;font-size:17px;font-weight:700;padding:0 44px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ix{position:absolute;right:14px;top:18px;width:30px;height:30px;border-radius:50%;border:0;background:var(--card2);color:#AEAEB2;display:grid;place-items:center;cursor:pointer}
+.ix svg{width:14px;height:14px}
+.ib{flex:1;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding:14px 20px calc(36px + env(safe-area-inset-bottom));font-size:15.5px;line-height:1.55;color:#E5E5EA}
+.ib h1{display:none}
+.ib a{color:var(--or)}
+.ib .upd{color:var(--mut);font-size:13.5px;margin:0 0 14px}
+.ib h2{font-size:18px;color:var(--fg);margin:26px 0 6px}
+.ib .card{background:var(--card);border-radius:16px;padding:14px 16px;margin:14px 0}
+.ib ul{padding-left:20px}.ib li{margin:5px 0}
+.ib .tw{overflow-x:auto}
+.ib table{width:100%;border-collapse:collapse;font-size:14px;margin:8px 0}
+.ib th,.ib td{text-align:left;vertical-align:top;padding:9px 6px;border-bottom:1px solid var(--line)}
+.ib th{color:var(--mut);font-weight:600}
+/* desktop */
+@media (min-width:900px){
+  html,body{background:var(--bg)}
+  .page{max-width:1160px;display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:56px;padding:36px 48px 48px;align-items:start;box-shadow:none!important}
+  .hero{top:36px;min-height:0;padding-bottom:0}
+  .mwrap{height:min(40vh,430px);border-radius:32px}
+  .mwrap img{object-position:50% 88%}
+  .mwrap:after{height:60px}
+  h1{font-size:clamp(44px,6.2vh,58px);margin-top:16px}
+  .sub{font-size:17px}
+  .streak{margin:20px 0 0;width:100%;padding:16px}
+  .nums b{font-size:48px}
+  .hint{display:none}
+  .hero .store{margin-top:20px}
+  .sheet{margin-top:0;border-radius:32px;padding:44px 0 36px;box-shadow:none}
+  .sheet>.grab{display:none}
+  .sheet h2{font-size:52px;margin:0 40px}
+  .sheet .lead{margin:14px 40px 0;font-size:18px;max-width:520px}
+  .shots{padding:28px 40px 8px;gap:16px}
+  .shots img{width:40%;max-width:250px}
+  .feats{margin:28px 40px 0}
+  .feat{padding:18px 20px}
+  .foot{margin:32px 40px 0}
+  .menu,.info{left:50%;top:50%;bottom:auto;border-radius:26px;opacity:0;pointer-events:none;transform:translate(-50%,-46%) scale(.97);transition:transform .28s cubic-bezier(.2,.85,.2,1),opacity .22s}
+  .menu{max-width:400px;padding-bottom:20px}
+  .info{max-width:640px;height:min(82vh,820px)}
+  body.open .menu,body.inf .info{opacity:1;pointer-events:auto;transform:translate(-50%,-50%) scale(1)}
+  .ih{touch-action:auto}
+  .ib{padding:18px 32px 36px;font-size:16px}
+}
+@media (prefers-reduced-motion:reduce){.info{transition:none}}
 @media (min-width:600px){.page{box-shadow:0 0 0 1px #2a2a2c}}
 @media (prefers-reduced-motion:reduce){.hint svg{animation:none}.menu,.scrim{transition:none}}
 </style>
@@ -118,8 +173,15 @@ body.open .menu{transform:translate(-50%,0)}
       <div class="feat"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="16" height="7" rx="2"/></svg></i><div><b>Always in sight</b><span>Home and Lock Screen widgets.</span></div></div>
       <div class="feat"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></i><div><b>Your data stays here</b><span>No account. Stored only on your iPhone.</span></div></div>
     </div>
+    <div class="cta">
+      <a class="store" href="#" aria-label="Coming soon to the App Store">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.4 12.6c0-2.4 2-3.6 2.1-3.6-1.1-1.7-2.9-1.9-3.5-1.9-1.5-.2-2.9.9-3.7.9-.8 0-1.9-.9-3.2-.8-1.6 0-3.2 1-4 2.4-1.7 3-.4 7.4 1.2 9.8.8 1.2 1.8 2.5 3 2.4 1.2 0 1.7-.8 3.2-.8s1.9.8 3.2.8c1.3 0 2.2-1.2 3-2.4.9-1.4 1.3-2.7 1.3-2.8 0 0-2.6-1-2.6-4zM14 5.3c.7-.8 1.1-1.9 1-3-1 0-2.1.7-2.8 1.5-.6.7-1.2 1.8-1 2.9 1.1.1 2.1-.6 2.8-1.4z"/></svg>
+        <span><small>Download on the</small><strong>App Store</strong></span>
+      </a>
+      <div class="soon"><i></i>Coming soon</div>
+    </div>
     <div class="foot">
-      <nav><a href="/support/">Support</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a></nav>
+      <nav><a href="/support/" data-sheet="support">Support</a><a href="/privacy/" data-sheet="privacy">Privacy</a><a href="/terms/" data-sheet="terms">Terms</a></nav>
       © 2026 INTERKOV CZ spol. s r.o. · <a href="mailto:support@quitlo.app">support@quitlo.app</a>
     </div>
   </section>
@@ -128,14 +190,68 @@ body.open .menu{transform:translate(-50%,0)}
 <div class="scrim" id="scrim"></div>
 <nav class="menu" id="menu" aria-label="Menu">
   <div class="grab"></div>
-  <a href="/support/">Support<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></a>
-  <a href="/privacy/">Privacy Policy<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></a>
-  <a href="/terms/">Terms of Use<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></a>
-  <a href="/health-data/">Health Data Policy<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></a>
+  <a href="/support/" data-sheet="support">Support<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></a>
+  <a href="/privacy/" data-sheet="privacy">Privacy Policy<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></a>
+  <a href="/terms/" data-sheet="terms">Terms of Use<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></a>
+  <a href="/health-data/" data-sheet="health-data">Health Data Policy<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></a>
   <a href="mailto:support@quitlo.app">Contact us<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></a>
   <p>support@quitlo.app</p>
 </nav>
 
+<section class="info" id="info" role="dialog" aria-modal="true" aria-labelledby="it">
+  <div class="ih" id="ih"><div class="grab"></div><b id="it"></b><button class="ix" id="ix" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+  <div class="ib" id="ib"></div>
+</section>
+<template id="t-support"><h1>Support</h1><p class="upd">Need help? Write to <a href="mailto:support@quitlo.app">support@quitlo.app</a>. We answer within 2 working days.</p>
+<div class="card"><ul>
+<li><b>Cancel your subscription:</b> iPhone Settings › your name › Subscriptions › Quitlo.</li>
+<li><b>Refund:</b> request it from Apple at <a href="https://reportaproblem.apple.com">reportaproblem.apple.com</a>.</li>
+<li><b>Restore a purchase:</b> Quitlo › Settings › Restore purchases.</li>
+<li><b>Your data:</b> stored only on your iPhone. Export or delete it in Quitlo › Settings.</li>
+</ul></div>
+<h2>In crisis?</h2><p>Quitlo is not a crisis service. If you are in danger, call your local emergency number (112 in the EU, 911 in the US) or find a free helpline at <a href="https://findahelpline.com">findahelpline.com</a>.</p>
+<h2>Provider</h2><p>INTERKOV CZ spol. s r.o., Chomoutov 392, 783 35 Olomouc, Czech Republic, Company ID (IČO): 25892380.</p></template>
+<template id="t-privacy"><h1>Privacy Policy</h1><p class="upd">Last updated: November 30, 2026</p>
+<div class="card"><b>Short version.</b> Your habits, streaks, relapses, moods, pledges, first name and quiz answers are stored <b>only on your iPhone</b>. We have no servers that hold this data and we cannot see it. The only data that leaves your iPhone is what is needed to process and restore your subscription.</div>
+<h2>Who we are</h2><p>Quitlo is operated by INTERKOV CZ spol. s r.o., Chomoutov 392, 783 35 Olomouc, Czech Republic, Company ID (IČO): 25892380. We are the controller of your personal data. Contact: <a href="mailto:support@quitlo.app">support@quitlo.app</a>.</p>
+<h2>Data that stays on your iPhone</h2><ul>
+<li>First name, age range and quiz answers</li><li>Habits you track, start dates, streaks, relapses and medals</li>
+<li>Daily pledges, moods and reminder times</li><li>Settings (Face ID lock, hidden habit names)</li></ul>
+<p>We do not receive this data. It is excluded from iCloud backup. If you delete the app or tap "Delete all data", it is gone for good.</p>
+<h2>Data that leaves your iPhone</h2><div class="tw"><table><tr><th>Recipient</th><th>What</th><th>Why</th></tr>
+<tr><td>Apple</td><td>Payment and subscription details</td><td>To sell and renew your subscription, under Apple's own privacy policy</td></tr>
+<tr><td>RevenueCat, Inc. (USA)</td><td>A random anonymous app user ID, purchase receipt and history, device type, OS and app version, country/store and IP address</td><td>To check whether your subscription is active and to restore purchases (GDPR Art. 6(1)(b), performance of a contract)</td></tr></table></div>
+<p>RevenueCat never receives your habits, answers or anything else you enter. Product names do not reveal which habit you track. Transfers to the USA are protected by Standard Contractual Clauses and, where applicable, the EU–US Data Privacy Framework. See <a href="https://www.revenuecat.com/privacy">RevenueCat's privacy policy</a>.</p>
+<p>If the app crashes, Apple may share anonymous crash reports with us if you have allowed this in your iPhone settings. They never contain your habit data.</p>
+<h2>What we never do</h2><p>No account. No ads. No third-party analytics. No tracking across other apps and websites. We do not sell or share your personal data.</p>
+<h2>How long we keep data</h2><p>Data on your iPhone: until you delete it. Purchase records at RevenueCat: as long as needed for your subscription and our legal accounting duties. Emails you send us: only as long as needed to answer you.</p>
+<h2>Your rights</h2><p>Under the EU GDPR and similar laws you have the right of access, rectification, erasure, restriction, portability and objection. In the app: Settings › Export my data / Delete all data. For purchase data, write to <a href="mailto:support@quitlo.app">support@quitlo.app</a>. You can also complain to the Office for Personal Data Protection (ÚOOÚ), Pplk. Sochora 27, 170 00 Praha 7, <a href="https://uoou.gov.cz">uoou.gov.cz</a>, or to your local data protection authority.</p>
+<h2>Children</h2><p>Quitlo is for adults 18+. We do not knowingly process data of anyone under 18.</p>
+<h2>Face ID</h2><p>Face ID is handled by iOS. Quitlo only learns whether unlocking succeeded. No biometric data reaches us.</p>
+<h2>US residents</h2><p>See our <a href="/health-data/">Consumer Health Data Privacy Policy</a>.</p>
+<h2>Changes</h2><p>We will update this page and the date above. Important changes will be shown in the app.</p></template>
+<template id="t-terms"><h1>Terms of Use</h1><p class="upd">Last updated: November 30, 2026</p>
+<p>Quitlo is provided by INTERKOV CZ spol. s r.o., Chomoutov 392, 783 35 Olomouc, Czech Republic, Company ID (IČO): 25892380 ("we"). By using Quitlo you agree to Apple's <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">Standard Licensed Application End User License Agreement (EULA)</a> and to these terms.</p>
+<h2>Subscriptions</h2><ul>
+<li>Quitlo Pro is available as an auto-renewing yearly subscription (with a free trial for new users) or a monthly subscription. Current prices are shown in the app before you buy and may vary by country.</li>
+<li>Payment is charged to your Apple ID when you confirm the purchase, or when the free trial ends.</li>
+<li>Subscriptions renew automatically unless cancelled at least 24 hours before the end of the current period.</li>
+<li>Manage or cancel at any time: iPhone Settings › your name › Subscriptions.</li></ul>
+<h2>Refunds</h2><p>Apple processes all payments and refunds: <a href="https://reportaproblem.apple.com">reportaproblem.apple.com</a>. Consumers in the EU can withdraw within 14 days through Apple.</p>
+<h2>Not medical advice</h2><p>Quitlo is a self-help tool, not a medical device. It does not diagnose, treat or cure any condition and does not replace professional treatment. Talk to a doctor about your health. If you are in danger, call your local emergency number.</p>
+<h2>Age</h2><p>You must be 18 or older to use Quitlo.</p>
+<h2>Your content</h2><p>Everything you enter stays on your device. You are responsible for keeping your device secure.</p>
+<h2>Liability</h2><p>To the extent permitted by law, Quitlo is provided "as is". Nothing in these terms limits your rights as a consumer under the law of your country.</p>
+<h2>Governing law</h2><p>Czech law, without removing protections you have under the law of your country of residence.</p>
+<h2>Contact</h2><p><a href="mailto:support@quitlo.app">support@quitlo.app</a></p></template>
+<template id="t-health-data"><h1>Consumer Health Data Privacy Policy</h1><p class="upd">For residents of Washington, Nevada and other US states with similar laws. Last updated: November 30, 2026</p>
+<div class="tw"><table>
+<tr><th>Categories of consumer health data</th><td>Information about habits you want to quit (for example pornography, nicotine, alcohol or social media), your progress, relapses, moods and quiz answers.</td></tr>
+<tr><th>Do we collect it?</th><td>No. This data is created and stored only on your device. We do not collect, share or sell it.</td></tr>
+<tr><th>Sources</th><td>You, when you use the app.</td></tr>
+<tr><th>Purpose</th><td>To show your progress inside the app on your device.</td></tr>
+<tr><th>Shared with third parties</th><td>None. Purchase data processed by Apple and RevenueCat is not health data and contains no habit information.</td></tr>
+<tr><th>Your rights</th><td>You can see, export and delete all data in the app (Settings). Questions: <a href="mailto:support@quitlo.app">support@quitlo.app</a>.</td></tr></table></div></template>
 <script>
 /* Quitlo wordmark: same round stroke as the app logo */
 (function(){
@@ -154,14 +270,31 @@ body.open .menu{transform:translate(-50%,0)}
   function tick(){var t=Math.floor((Date.now()-start)/1000);d.textContent=Math.floor(t/86400);h.textContent=z(Math.floor(t%86400/3600));m.textContent=z(Math.floor(t%3600/60));s.textContent=z(t%60)}
   tick();setInterval(tick,1000);
 })();
-/* menu */
+/* menu + info sheets */
 (function(){
-  var b=document.body;function t(o){b.classList.toggle('open',o)}
-  document.getElementById('dots').onclick=function(){t(true)};
-  document.getElementById('scrim').onclick=function(){t(false)};
-  document.addEventListener('keydown',function(e){if(e.key==='Escape')t(false)});
-  document.querySelector('.store').addEventListener('click',function(e){e.preventDefault()});
+  var b=document.body,info=document.getElementById('info'),ib=document.getElementById('ib'),it=document.getElementById('it'),cur=null;
+  function menu(o){b.classList.toggle('open',o)}
+  function show(id,push){var t=document.getElementById('t-'+id);if(!t)return false;
+    ib.innerHTML=t.innerHTML;var h=ib.querySelector('h1');it.textContent=h?h.textContent:'';ib.scrollTop=0;
+    menu(false);cur=id;b.classList.add('inf');info.style.transform='';
+    if(push&&location.hash!=='#'+id)history.pushState({s:id},'','#'+id);return true}
+  function hide(fromPop){if(!cur)return;cur=null;b.classList.remove('inf');info.style.transform='';
+    if(fromPop)return;if(history.state&&history.state.s)history.back();else if(location.hash)history.replaceState(null,'',location.pathname)}
+  document.getElementById('dots').onclick=function(){menu(true)};
+  document.getElementById('scrim').onclick=function(){cur?hide():menu(false)};
+  document.getElementById('ix').onclick=function(){hide()};
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){cur?hide():menu(false)}});
+  document.querySelectorAll('[data-sheet]').forEach(function(a){a.addEventListener('click',function(e){if(show(a.dataset.sheet,true))e.preventDefault()})});
+  document.querySelectorAll('.store').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault()})});
+  addEventListener('popstate',function(){var id=location.hash.slice(1);if(id&&document.getElementById('t-'+id))show(id,false);else hide(true)});
+  var h0=location.hash.slice(1);if(h0)show(h0,false);
+  /* drag the header down to close (phone) */
+  var ih=document.getElementById('ih'),y0=null,dy=0;
+  ih.addEventListener('touchstart',function(e){if(innerWidth>=900)return;y0=e.touches[0].clientY;dy=0;info.style.transition='none'},{passive:true});
+  ih.addEventListener('touchmove',function(e){if(y0===null)return;dy=Math.max(0,e.touches[0].clientY-y0);info.style.transform='translate(-50%,'+dy+'px)'},{passive:true});
+  ih.addEventListener('touchend',function(){if(y0===null)return;y0=null;info.style.transition='';if(dy>110){hide()}else{info.style.transform=''}});
 })();
+
 </script>
 </body>
 </html>
